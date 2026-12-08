@@ -57,6 +57,7 @@ if __name__ == '__main__':
     clone, revision, mapping, local, upstream, output = sys.argv[1:]
     import json
     source = json.loads(mapping)
+    excluded_paths = {Path(path) for path in source.get('exclude_paths', [])}
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
         paths = source['files'] if 'files' in source else [source['upstream_path']]
@@ -70,6 +71,8 @@ if __name__ == '__main__':
                 raise ValueError(f'Unsupported upstream entry: {name!r}')
             name = name.decode()
             relative = Path(name) if 'files' in source else Path(name).relative_to(source['upstream_path'])
+            if relative in excluded_paths or excluded_paths.intersection(relative.parents):
+                continue
             p = base / relative
             p.parent.mkdir(parents=True, exist_ok=True)
             if mode == '120000':

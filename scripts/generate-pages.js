@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { readdir, rm } from 'node:fs/promises';
+import { getInstallCommand } from '../site/install.js';
 
 const root = new URL('../', import.meta.url);
 const dependencies = {
@@ -61,7 +62,7 @@ export async function generateSkillPages() {
       .on('#install', { element(el) { el.setAttribute('data-install-skills', [...installSkills].join(' ')); } })
       .on('#install-title', { element(el) { el.setInnerContent(`Install ${escapeHTML(skill.slug)}`, { html: true }); } })
       .on('#install-hint', { element(el) { el.setInnerContent('Uses the skills CLI. Requires Node.js and npm; installs the skills listed in the command.'); } })
-      .on('#install-command', { element(el) { el.setInnerContent(`npx skills add 0libote/ostack --agent claude-code --global --skill ${[...installSkills].join(' ')}`); } })
+      .on('#install-command', { element(el) { el.setInnerContent(getInstallCommand({ agent: 'claude-code' }, 'cli', 'global', [...installSkills])); } })
       .on('img[src]', { element(el) { el.setAttribute('src', '../../' + el.getAttribute('src')); } })
       .transform(new Response(section)).text();
     const html = `<!doctype html>

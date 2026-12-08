@@ -314,6 +314,11 @@ for ((i = 0; i < NUM_SOURCES; i++)); do
       fi
     fi
 
+    mapfile -t excluded_paths < <(python3 -c 'import json,sys; print(*json.loads(sys.argv[1]).get("exclude_paths", []), sep="\n")' "$SRC_JSON")
+    for excluded_path in "${excluded_paths[@]}"; do
+      [[ -z "$excluded_path" ]] || rm -rf -- "$stage/$excluded_path"
+    done
+
     status="new"
     if [[ -d "$local_dir" ]]; then
       if diff -r -q "$local_dir" "$stage" >/dev/null 2>&1; then
