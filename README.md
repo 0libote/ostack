@@ -50,6 +50,7 @@ Upstream changes arrive as one PR per skill or plugin. `demo-video`, `gh-actions
 | `takeover` | "take over" | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack/tree/main/skills/takeover) | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack/tree/main/skills/babysit-pr) | Watches a PR through CI and review bots, and fixes the real findings. |
 | `modernize` | "modernize" | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack/tree/main/skills/modernize) | Rebases an old PR and decides if it should still exist. |
+| `catch-up` | "catch me up" | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack/tree/main/skills/catch-up) | Checks if an older thread still needs work and summarizes where things stand. |
 | `demo-video` | "make a demo video" | [ostack](skills/demo-video/SKILL.md) | Plans, captures, edits, and verifies launch videos, feature demos, walkthroughs, and social clips using real product footage. |
 | `tldr` | "/TLDR" or "TLDR this" | [ostack](skills/tldr/SKILL.md) | Turns long answers, reports, and threads into a takeaway and brief key notes. |
 | `rich-chat` | "use rich-chat" | [ostack](skills/rich-chat/SKILL.md) | Produces Markdown and inline HTML visuals in T3 Code chat, with tool discovery and preview before rendering. |
