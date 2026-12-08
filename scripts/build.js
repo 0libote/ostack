@@ -11,11 +11,17 @@ const result = await Bun.build({
   root: fileURLToPath(new URL('site/', root)),
   outdir: fileURLToPath(output),
   target: 'browser',
+  external: ['./fonts/*.woff2'],
   minify: true
 });
 if (!result.success) throw new AggregateError(result.logs, 'Site build failed');
 
 await copyFile(new URL('site/_headers', root), new URL('_headers', output));
+await mkdir(new URL('fonts/', output), { recursive: true });
+const fonts = new URL('site/fonts/', root);
+for await (const name of new Bun.Glob('*.woff2').scan(fileURLToPath(fonts))) {
+  await copyFile(new URL(name, fonts), new URL(`fonts/${name}`, output));
+}
 await mkdir(new URL('licenses/', output), { recursive: true });
 for (const [source, destination] of [
   ['LICENSE', 'ostack.txt'],

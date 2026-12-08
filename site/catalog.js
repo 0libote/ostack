@@ -1,4 +1,5 @@
 const cards = [...document.querySelectorAll('.skill-card')];
+const resultCount = document.querySelector('#result-count');
 const search = document.querySelector('#skill-search');
 const filters = [...document.querySelectorAll('[data-category]')].filter(element => element.tagName === 'BUTTON');
 let category = 'All';
@@ -10,7 +11,7 @@ function filterSkills() {
     card.hidden = !((category === 'All' || card.dataset.category === category) && card.textContent.toLowerCase().includes(query));
     if (!card.hidden) count++;
   }
-  document.querySelector('#result-count').textContent = `${count} ${count === 1 ? 'skill' : 'skills'}${query || category !== 'All' ? ' found' : ''}`;
+  resultCount.textContent = `${count} ${count === 1 ? 'skill' : 'skills'}${query || category !== 'All' ? ' found' : ''}`;
   document.querySelector('#empty-state').hidden = count !== 0;
 }
 
@@ -28,4 +29,4 @@ document.querySelector('#reset-filters').addEventListener('click', () => {
   search.focus();
 });
 document.querySelector('#catalog-toolbar').hidden = false;
-
+filterSkills();

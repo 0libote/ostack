@@ -37,12 +37,11 @@ test('production build includes its assets, security policy, licenses, and separ
   for (const asset of assets) await access(new URL(asset, output));
   for (const cssPath of assets.filter(path => path.endsWith('.css'))) {
     const css = await Bun.file(new URL(cssPath, output)).text();
-    for (const match of css.matchAll(/url\(["']?([^\s"')]+)["']?\)/g)) {
-      if (match[1].startsWith('data:')) {
-        expect(match[1]).toStartWith('data:font/');
-      } else {
-        await access(new URL(match[1], new URL(cssPath, output)));
-      }
+    const urls = [...css.matchAll(/url\(["']?([^\s"')]+)["']?\)/g)].map(match => match[1]);
+    expect(urls.filter(url => url.endsWith('.woff2'))).toHaveLength(4);
+    for (const url of urls) {
+      expect(url).not.toStartWith('data:font/');
+      await access(new URL(url, new URL(cssPath, output)));
     }
   }
   const headers = await Bun.file(new URL('_headers', output)).text();

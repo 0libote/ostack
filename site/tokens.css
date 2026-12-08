@@ -23,12 +23,11 @@
 }
 
 :root { --container: 1280px; --paper: var(--color-paper); --ink: var(--color-ink); --blue: var(--color-accent); --muted: var(--color-muted); --line: var(--color-rule); --mono: var(--font-outlier); --color-clear: transparent; --color-field-edge: oklch(58% 0.012 250); }
-@font-face { font-family: "Atkinson Hyperlegible Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/atkinson-mono-400.ttf") format("truetype"); }
-@font-face { font-family: "Atkinson Hyperlegible Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/atkinson-mono-500.ttf") format("truetype"); }
-@font-face { font-family: "Host Grotesk"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/host-grotesk-400.ttf") format("truetype"); }
-@font-face { font-family: "Host Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/host-grotesk-500.ttf") format("truetype"); }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/atkinson-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("./fonts/atkinson-mono-500.woff2") format("woff2"); }
+@font-face { font-family: "Host Grotesk"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/host-grotesk-400.woff2") format("woff2"); }
+@font-face { font-family: "Host Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("./fonts/host-grotesk-500.woff2") format("woff2"); }
 
-:root { --banner-duration: 70s; }
 
 :root {
   --scrollbar-size: 12px;
