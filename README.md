@@ -38,7 +38,7 @@ TRUE LEADER, but we still run the tests.
 
 ## Skills
 
-Upstream changes arrive as one PR per skill or plugin. `gh-actions`, `rich-chat`, and `tldr` are maintained here:
+Upstream changes arrive as one PR per skill or plugin. `demo-video`, `gh-actions`, `rich-chat`, and `tldr` are maintained here:
 
 | Skill | Say | Source | What it does |
 |---|---|---|---|
@@ -50,6 +50,7 @@ Upstream changes arrive as one PR per skill or plugin. `gh-actions`, `rich-chat`
 | `takeover` | "take over" | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack/tree/main/skills/takeover) | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | `babysit-pr` | "babysit" | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack/tree/main/skills/babysit-pr) | Watches a PR through CI and review bots, and fixes the real findings. |
 | `modernize` | "modernize" | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack/tree/main/skills/modernize) | Rebases an old PR and decides if it should still exist. |
+| `demo-video` | "make a demo video" | [ostack](skills/demo-video/SKILL.md) | Plans, captures, edits, and verifies launch videos, feature demos, walkthroughs, and social clips using real product footage. |
 | `tldr` | "/TLDR" or "TLDR this" | [ostack](skills/tldr/SKILL.md) | Turns long answers, reports, and threads into a takeaway and brief key notes. |
 | `rich-chat` | "use rich-chat" | [ostack](skills/rich-chat/SKILL.md) | Produces Markdown and inline HTML visuals in T3 Code chat, with tool discovery and preview before rendering. |
 | `gh-actions` | (automatic) | [ostack](skills/gh-actions/SKILL.md) | Writes and reviews GitHub Actions workflows with verified action releases, scoped permissions, caching, and deployment controls. |
@@ -67,6 +68,9 @@ Some skills call others. Install the ones they need too:
 - `takeover` uses `modernize`, `file-pr`, and `babysit-pr`.
 - `tldr` loads and applies `humanizer` for wording and `rich-chat` for compact formatting.
 - `humanizer` also ships `agents/openai.yaml`; `frontend-design` ships its Apache `LICENSE.txt`.
+
+`demo-video` has no required skill dependencies. It can use `humanizer` for copy,
+`frontend-design` for visual framing, and Remotion for composition when available.
 
 ## External plugins
 
@@ -227,6 +231,7 @@ copies or the skills CLI so teammates do not depend on your local checkout path.
 
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
 - `python3` for `babysit-pr`'s `pr-wait` script.
+- `demo-video`'s bundled contact sheet and export checks need `python3`, `ffmpeg`, and `ffprobe`. Recording needs a capture tool supported by your environment.
 - `hallmark` needs Node.js 18+ for its helper scripts. Its browser checks and screenshots also need Chrome and `puppeteer-core` (`npm install -g puppeteer-core`); static checks work without them.
 - `council` and `agent-loop` need subagents for the models you choose. T3 Code
   does this with `delegate_task`. Otherwise you need a harness that can run
@@ -296,6 +301,7 @@ bash .github/scripts/sync-upstream.sh                      # create branches + P
 
 ## License
 
+- `demo-video`: original ostack implementation with workflow guidance adapted from T3 Code's MIT-licensed launch-video skill. T3 Tools Inc.'s notice is retained in [`skills/demo-video/LICENSE`](skills/demo-video/LICENSE); optional external tools retain their own licenses.
 - `tstack`-derived skills: [MIT](LICENSE) © Theo Browne (retained).
 - `humanizer`: MIT © Siqi Chen. Upstream [`blader/humanizer`](https://github.com/blader/humanizer).
 - `frontend-design`: Apache-2.0. See [`skills/frontend-design/LICENSE.txt`](skills/frontend-design/LICENSE.txt).

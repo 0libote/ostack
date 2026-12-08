@@ -7,11 +7,9 @@ plus a plugins page for vendored agent plugins.
 `catalog.js` handles search and filters, and `install.js` provides the shared install picker.
 `styles.css` imports `tokens.css` and `base.css`; `fonts/` contains locally served
 fonts and their open-source licenses. The catalog stays readable without JavaScript;
-JavaScript adds search, category filters, a moving skill-name banner, and an install
+JavaScript adds search, category filters, a result count, and an install
 picker with harness, method, and scope buttons plus command copying.
-The skill-name banner moves continuously and links to the individual pages.
-It pauses on hover or keyboard focus. Reduced motion
-and no-JavaScript mode show a static, wrapping list of all skill names.
+The homepage lists links to every skill in a static, wrapping banner.
 
 ## Development
 
@@ -42,9 +40,9 @@ bun run build
 
 This cleans and generates `dist/`, bundling and minifying scripts and styles and
 rewriting asset URLs. The build also copies Cloudflare security headers and the
-asset licenses. Fonts are embedded in the bundled CSS; the `font-src` directive
-permits those font data URLs while scripts and styles remain restricted to the
-same origin. The output is static: deployment does not need a running Bun server.
+asset licenses and serves the main site's WOFF2 fonts as separate files.
+The Bun side quest still embeds its fonts in CSS. The output is static:
+deployment does not need a running Bun server.
 
 ## Cloudflare Pages
 
@@ -80,8 +78,7 @@ The website CI runs these same checks on pushes and pull requests.
 ## Update the catalog
 
 Edit the skill cards in `skills/index.html`; the skill key, category, command, and workflow steps
-live on each card as data attributes. Keep the visible skill count and the
-README collection in sync when adding or removing a skill. Catalog links open the individual skill pages, which also link to their source files.
+live on each card as data attributes. Keep the README collection in sync when adding or removing a skill. Catalog links open the individual skill pages, which also link to their source files.
 
 ## Update installation options
 
@@ -94,8 +91,8 @@ CLI command and a link to the complete installation guide remain available.
 
 ## Skill pages
 
-Catalog titles link to `/skills/<name>/`. `scripts/generate-pages.js` creates all
-15 detail pages in ignored `site/skills/<name>/` folders whenever development or a production
+Catalog titles link to `/skills/<name>/`. `scripts/generate-pages.js` creates the
+detail pages in ignored `site/skills/<name>/` folders whenever development or a production
 build starts. The catalog at `site/skills/index.html` is source; do not edit the generated detail HTML.
 
 Edit card descriptions, commands, and workflow steps in `site/skills/index.html`. The
@@ -119,17 +116,9 @@ The site stays readable without JavaScript, including each page's default instal
 command and expandable source. The existing Cloudflare `dist` setting serves all
 pages; no application server or deployment setting change is needed.
 
-## Moving skill-name banner
+## Skill-name banner
 
-`skill-banner.js` animates the homepage’s fallback list of skill names and links.
-A second copy produces the seamless CSS transform loop; its links work with a
-pointer but are excluded from keyboard navigation and assistive technology.
-Keyboard focus pauses movement and brings the selected original link into view.
-
-Animation pauses when offscreen or in a background tab. With reduced motion or JavaScript off,
-all names form a static, wrapping list. Keep the fallback list in `index.html`
-aligned with the catalog; the site test checks this. Change `--banner-duration`
-in `tokens.css` to adjust the pace.
+Keep the list in `index.html` aligned with the catalog. The site test checks this.
 
 ## Bun side quest
 
