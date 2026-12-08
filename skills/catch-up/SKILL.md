@@ -8,10 +8,9 @@ description: Trigger this if the user says 'catch up' or 'catch me up'.
 Get the user back into flow on an old thread with minimal cognitive load, or
 clear it out if the work is no longer needed.
 
-A "catch up" request authorizes closing this thread's own PRs/issues, posting
-the teammate handoff comment, rebasing with `--force-with-lease`, cleaning up
-task-started resources, and settling on Drop. Never merge or close a teammate's
-PR. Use `leaving-pr-comments` for every GitHub comment.
+Get explicit authorization before closing PRs or issues, posting a teammate
+handoff comment, or force-pushing a rebase. Never merge or close a teammate's
+PR. Post authorized comments directly with no attribution footer.
 
 ## 1. Check if the work is still needed
 
