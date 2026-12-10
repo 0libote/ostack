@@ -71,19 +71,6 @@
       "upstream_path": "skills/modern-web-guidance",
       "local_skill": "modern-web-guidance",
       "baseline": "4dd968349e54ca45a05dd5c818fb035c9054b022"
-    },
-    {
-      "id": "taste-skill",
-      "repo": "Leonxlnx/taste-skill",
-      "branch": "main",
-      "mode": "single",
-      "upstream_path": "skills/taste-skill",
-      "local_skill": "taste-skill",
-      "exclude_paths": [
-        "assets/icons/demo",
-        "assets/icons/demo.html"
-      ],
-      "baseline": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
     }
   ],
   "ignore_paths": [
