@@ -15,7 +15,6 @@ const notes = {
   council: 'Needs access to models from different providers. Available reviewers depend on your harness.',
   'agent-loop': 'Name the reviewer model you want to use. The skill asks when you have not chosen one.',
   hallmark: 'Name Hallmark explicitly when you want to redesign or audit an existing page.',
-  'demo-video': 'Maintained in ostack. The bundled contact sheet and export checks need python3, ffmpeg, and ffprobe; recording tools depend on your environment. Humanizer, frontend-design, and Remotion are optional.',
   ponytail: 'Supports lite, full, and ultra levels. Full is the default.',
   'modern-web-guidance': 'Runs `npx -y modern-web-guidance@latest` and needs Node.js 22+ with network access to fetch its guides.'
 };
