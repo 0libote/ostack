@@ -38,7 +38,7 @@ TRUE LEADER, but we still run the tests.
 
 ## Skills
 
-Upstream changes arrive as one PR per skill or plugin. `gh-actions`, `rich-chat`, and `tldr` are maintained here:
+Upstream skill changes arrive as one PR per skill. `gh-actions`, `rich-chat`, and `tldr` are maintained here:
 
 | Skill | Say | Source | What it does |
 |---|---|---|---|
@@ -69,66 +69,6 @@ Some skills call others. Install the ones they need too:
 - `takeover` uses `modernize`, `file-pr`, and `babysit-pr`.
 - `tldr` loads and applies `humanizer` for wording and `rich-chat` for compact formatting.
 - `humanizer` also ships `agents/openai.yaml`; `frontend-design` ships its Apache `LICENSE.txt`.
-
-## External plugins
-
-Plugins extend the agent itself rather than shipping Markdown instructions. They
-are installed by each agent's own plugin tooling, not the skills CLI. Each
-plugin is vendored under `plugins/` and synced from upstream like the skills
-(see [Staying in sync with upstream](#staying-in-sync-with-upstream)). The
-[plugins page](site/plugins/index.html) has the same install commands for the
-website.
-
-| Plugin | Source | Supports | What it does |
-|---|---|---|---|
-| TokenEconomizer | [`microsoft/TokenEconomizer`](https://github.com/microsoft/TokenEconomizer) | Codex, Claude Code, Copilot CLI, Pi; experimental OpenCode support | Learns repository facts, prunes unused tools where supported, and detects failure loops. Measured 18–30% lower cost on SWE-Bench tasks. |
-
-### TokenEconomizer
-
-Three mechanisms, each reversible and announced in one line. Tool pruning and
-the failure-loop guard are on by default; micro-skills (repository facts
-proposed every three sessions) is off by default. What it learns stays on your
-machine in `~/.tokeneconomizer`. Apache-2.0, vendored at
-[`plugins/tokeneconomizer`](plugins/tokeneconomizer).
-
-Clone ostack (or pull it current), then register the vendored copy with your
-agent. Keep the checkout in place: the agents run the plugin from that path.
-
-```bash
-git clone https://github.com/0libote/ostack
-```
-
-```bash
-# Claude Code
-claude plugin marketplace add "$PWD/ostack/plugins/tokeneconomizer"
-claude plugin install tokeneconomizer@tokeneconomizer
-# check with /tokeneconomizer:status; once per machine run /tokeneconomizer:toolprune refresh-catalog
-
-# Codex
-codex plugin marketplace add "$PWD/ostack/plugins/tokeneconomizer"
-codex plugin add tokeneconomizer@tokeneconomizer
-# restart Codex, then check with $tokeneconomizer:status
-
-# OpenCode (experimental)
-mkdir -p ~/.config/opencode/plugins
-ln -s "$PWD/ostack/plugins/tokeneconomizer/plugin/opencode/tokeneconomizer.ts" ~/.config/opencode/plugins/
-# check with ~/.tokeneconomizer/bin/te --host opencode status
-```
-
-For t3code-docker, run the same commands inside the container as `t3`,
-substituting the container-side path of your ostack checkout for
-`$PWD/ostack` so the vendored copy and Codex configuration live on the
-persistent `/home/t3` volume:
-
-```bash
-docker compose exec -u t3 t3code bash -lc 'codex plugin marketplace add <path-to-ostack>/plugins/tokeneconomizer && codex plugin add tokeneconomizer@tokeneconomizer'
-```
-
-Restart Codex sessions after installation. Plugin updates arrive through the
-upstream sync (one PR per plugin); pull the checkout to get them
-(`git -C ostack pull --ff-only`, plus the `codex plugin add` line again for
-Codex). The upstream README documents other agents, troubleshooting, and
-every setting.
 
 ## Install
 
@@ -260,7 +200,6 @@ Sources (see [`.github/upstream.json`](.github/upstream.json)):
 - `ponytail`: [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) (`main`, `skills/ponytail/` into `skills/ponytail/`).
 - `security-audit`: [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill) (`main`, `skills/security-audit/` into `skills/security-audit/`).
 - `modern-web-guidance`: [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) (`main`, `skills/modern-web-guidance/` into `skills/modern-web-guidance/`).
-- `tokeneconomizer`: [`microsoft/TokenEconomizer`](https://github.com/microsoft/TokenEconomizer) (`main`, repo root into `plugins/tokeneconomizer/`).
 
 How it works:
 
@@ -310,4 +249,3 @@ bash .github/scripts/sync-upstream.sh                      # create branches + P
 - `ponytail`: MIT © DietrichGebert. Upstream [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail).
 - `security-audit`: MIT. See [`skills/security-audit/LICENSE`](skills/security-audit/LICENSE). Upstream [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill).
 - `modern-web-guidance`: Apache-2.0 © Google Chrome. Upstream [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance).
-- TokenEconomizer: Apache-2.0. See [`plugins/tokeneconomizer/LICENSE`](plugins/tokeneconomizer/LICENSE). Upstream [`microsoft/TokenEconomizer`](https://github.com/microsoft/TokenEconomizer).

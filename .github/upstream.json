@@ -84,25 +84,6 @@
         "assets/icons/demo.html"
       ],
       "baseline": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
-    },
-    {
-      "id": "tokeneconomizer",
-      "repo": "microsoft/TokenEconomizer",
-      "branch": "main",
-      "mode": "single",
-      "kind": "plugin",
-      "local_skill": "tokeneconomizer",
-      "local_dir": "plugins/tokeneconomizer",
-      "files": [
-        ".claude-plugin/marketplace.json",
-        ".gitattributes",
-        "LICENSE",
-        "package.json",
-        "plugin",
-        "pyproject.toml",
-        "tokeneconomizer"
-      ],
-      "baseline": "81e32e56bb3c4c1b4c9756b429be91e3960116ca"
     }
   ],
   "ignore_paths": [
