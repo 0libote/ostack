@@ -1,4 +1,0 @@
-interface:
-  display_name: "Demo Video"
-  short_description: "Make clear product demos and launch videos"
-  default_prompt: "Use $demo-video to turn this feature into a short, clear video using the real product."
