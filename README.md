@@ -57,7 +57,6 @@ Upstream skill changes arrive as one PR per skill. `gh-actions`, `rich-chat`, an
 | `humanizer` | "humanize" | [`blader/humanizer`](https://github.com/blader/humanizer) | Rewrites AI-sounding prose so it reads like the writer, without changing what it says. Based on Wikipedia's "Signs of AI writing". |
 | `frontend-design` | "design" | [`anthropics/skills`](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Design lead for UI work: distinctive visual direction, typography, and layout that avoids templated defaults. |
 | `hallmark` | "use hallmark" | [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark/tree/main/skills/hallmark) | Designs new pages with themes and checks for common AI design habits; redesigns or audits existing pages when named. |
-| `taste-skill` | "use Taste Skill" | [`Leonxlnx/taste-skill`](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill) | Builds and reviews websites with art direction, real imagery, and browser checks. |
 | `ponytail` | "ponytail" | [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail) | Lazy senior dev mode: the smallest change that fully solves the task. Lite / full (default) / ultra. |
 | `security-audit` | "security audit" | [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit) | Runs a multi-phase code security audit with independently verified, machine-readable findings. |
 | `modern-web-guidance` | "use modern web guidance" | [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance/tree/main/skills/modern-web-guidance) | Searches current web platform guidance for HTML, CSS, and client-side JS, and applies it instead of legacy patterns. |
@@ -98,8 +97,6 @@ Select a particular skill or the whole collection:
 npx skills add 0libote/ostack --agent codex --global --skill humanizer
 npx skills add 0libote/ostack --agent codex --global --skill '*'
 ```
-
-To select Taste Skill with the CLI, use its upstream name, `--skill design-taste-frontend`.
 
 Install dependent skills too; the dependencies are listed above. The CLI offers
 symlinks by default; add `--copy` to use independent copies. Use
@@ -176,7 +173,6 @@ copies or the skills CLI so teammates do not depend on your local checkout path.
   does this with `delegate_task`. Otherwise you need a harness that can run
   those models. Name your reviewer in the request. If you name none, it asks
   before starting.
-- `taste-skill` needs Node.js 22+ and Chrome, Edge, or Chromium for its browser checks.
 - `modern-web-guidance` shells out to `npx -y modern-web-guidance@latest` and needs Node.js 22+ with network access to fetch its guides.
 
 ## Make them yours
@@ -196,7 +192,6 @@ Sources (see [`.github/upstream.json`](.github/upstream.json)):
 - `humanizer`: [`blader/humanizer`](https://github.com/blader/humanizer) (`main`, `SKILL.md` plus `agents/openai.yaml` into `skills/humanizer/`).
 - `frontend-design`: [`anthropics/skills`](https://github.com/anthropics/skills) (`main`, `skills/frontend-design/` into `skills/frontend-design/`).
 - `hallmark`: [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark) (`main`, `skills/hallmark/` into `skills/hallmark/`, including its license, themes, references, and scripts).
-- `taste-skill`: [`Leonxlnx/taste-skill`](https://github.com/Leonxlnx/taste-skill) (`main`, `skills/taste-skill/` into `skills/taste-skill/`, excluding the generated icon gallery and its SVG cache).
 - `ponytail`: [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) (`main`, `skills/ponytail/` into `skills/ponytail/`).
 - `security-audit`: [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill) (`main`, `skills/security-audit/` into `skills/security-audit/`).
 - `modern-web-guidance`: [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) (`main`, `skills/modern-web-guidance/` into `skills/modern-web-guidance/`).
@@ -245,7 +240,6 @@ bash .github/scripts/sync-upstream.sh                      # create branches + P
 - `humanizer`: MIT © Siqi Chen. Upstream [`blader/humanizer`](https://github.com/blader/humanizer).
 - `frontend-design`: Apache-2.0. See [`skills/frontend-design/LICENSE.txt`](skills/frontend-design/LICENSE.txt).
 - `hallmark`: MIT © Hallmark contributors. See [`skills/hallmark/LICENSE`](skills/hallmark/LICENSE). Photos listed in its library retain their individual licenses and require the credits specified by the skill.
-- `taste-skill`: MIT © Leonxlnx. See [`skills/taste-skill/LICENSE`](skills/taste-skill/LICENSE).
 - `ponytail`: MIT © DietrichGebert. Upstream [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail).
 - `security-audit`: MIT. See [`skills/security-audit/LICENSE`](skills/security-audit/LICENSE). Upstream [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill).
 - `modern-web-guidance`: Apache-2.0 © Google Chrome. Upstream [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance).

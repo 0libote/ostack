@@ -1,9 +1,7 @@
-const cliSkillNames = { 'taste-skill': 'design-taste-frontend' };
-
 export function getInstallCommand(agent, method, scope, skills = []) {
   const directory = agent[scope];
   if (method === 'cli') {
-    return `npx skills add 0libote/ostack --agent ${agent.agent}${scope === 'global' ? ' --global' : ''}${skills.length ? ` --skill ${skills.map(name => cliSkillNames[name] ?? name).join(' ')}` : ''}`;
+    return `npx skills add 0libote/ostack --agent ${agent.agent}${scope === 'global' ? ' --global' : ''}${skills.length ? ` --skill ${skills.join(' ')}` : ''}`;
   }
   const sources = skills.length ? skills.map(name => `ostack/skills/${name}`).join(' ') : 'ostack/skills/*';
   const linkSources = skills.length ? skills.map(name => `"$PWD"/ostack/skills/${name}`).join(' ') : '"$PWD"/ostack/skills/*';
